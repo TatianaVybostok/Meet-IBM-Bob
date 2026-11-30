@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #060b18;
+  --color-bg-2: #0b1426;
+  --color-ink: #ffffff;
+  --color-muted: #a3b1c6;
+  --color-dim: #7b8aa3;
+  --color-teal: #6fffe9;
+  --color-cyan: #5bc0be;
+  --color-blue: #3a86ff;
+  --color-coral: #ff6b4a;
+  --color-emerald: #2ec4b6;
+  --color-rose: #e76f51;
+  --color-purple: #9d4edd;
+  --color-amber: #f4a261;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--color-bg);
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+.glass {
+  background: rgba(11, 20, 38, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.mono { font-family: var(--font-mono); }
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+}
+
+input[type='range'] { accent-color: #9d4edd; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
