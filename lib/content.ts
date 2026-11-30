@@ -139,10 +139,10 @@ const baseChapters: Omit<Chapter, 'notes' | 'ask'>[] = [
     rail: 'Under the hood',
     pill: '08 / What runs underneath',
     title: 'What does it take to run a frontier AI model?',
-    body: 'AI feels weightless on your screen. Underneath, it lives in hardware the size of a small data centre. First one copy of a model, then what changes with many users and with training.',
-    tag: 'From one copy to training',
+    body: 'AI feels weightless on your screen. Underneath is a fleet of data centres. Here is what a frontier AI lab runs: one copy of the model, a service for a million users, and the cluster that trains it.',
+    tag: 'Inside a frontier AI lab',
     accent: '#ff6b4a',
-    source: 'Reference configuration, not a minimum or a specific vendor model. Everyday comparisons and the scale-up are illustrative multiplications of the same example.',
+    source: 'Illustrative 3-trillion-parameter, FP8 scenario, not a disclosed configuration of any AI lab. Everyday comparisons are rounded.',
     wide: true,
   },
   {
@@ -1005,11 +1005,14 @@ export const specPrinciples = [
 
 /* ───────────── 07 Stack ───────────── */
 
+export const stackIntro =
+  'Illustrative scenario: a 3-trillion-parameter model with 8-bit weights. Frontier labs do not publish their real numbers.';
+
 export const frontierStats = [
-  { id: 'gpus', value: '16×B200', label: 'GPUs across two 8-GPU servers', note: 'One serving replica, subject to model support', color: '#ff6b4a' },
-  { id: 'mem', value: '2.88 TB', label: 'Aggregate installed GPU memory', note: '~2 TB of raw weights, ~0.88 TB left before other use', color: '#f4a261' },
-  { id: 'cpu', value: '224 / 4 TB', label: 'CPU cores and system RAM across both servers', note: 'Reference configuration, not a model minimum', color: '#5bc0be' },
-  { id: 'power', value: '~29 kW', label: 'Maximum server power before facility overhead', note: '28.6 kW combined rating; cooling adds load', color: '#9d4edd' },
+  { id: 'copy', value: '24×B200', label: 'One serving copy of the model', note: '3 servers · 4.32 TB GPU memory · ~43 kW', color: '#ff6b4a' },
+  { id: 'daily', value: '300–3,000×B200', label: 'Serving 1 million daily users', note: '10 requests a day each · ≈ 0.5 to 5 MW', color: '#f4a261' },
+  { id: 'live', value: '20–50K×B200', label: 'A million people generating at the same time', note: '≈ 36 to 90 MW', color: '#5bc0be' },
+  { id: 'train', value: '50–100K×B200', label: 'The training cluster', note: '≈ 3 to 5 months · ≈ 90 to 180 MW', color: '#9d4edd' },
 ];
 
 export interface RealityItem {
@@ -1029,77 +1032,51 @@ export interface RealityComparison {
 export const stackReality = {
   comparisons: [
     {
-      id: 'gpus',
-      title: 'GPU power (the AI’s engine)',
-      headline: '16×B200',
+      id: 'copy',
+      title: 'One serving copy',
+      headline: '24 GPUs · 43 kW',
       color: '#ff6b4a',
-      items: [{ label: 'gaming graphics cards (RTX 5090) for the same AI compute', count: 86 }],
-    },
-    {
-      id: 'power',
-      title: 'Power at full load',
-      headline: '~29 kW',
-      color: '#9d4edd',
       items: [
-        { label: 'electric kettles (2.4 kW) boiling at once', count: 12 },
-        { label: 'home EV chargers (7 kW)', count: 4 },
+        { label: 'gaming graphics cards (RTX 5090) for the same AI compute', count: 129 },
+        { label: 'home EV chargers (7 kW)', count: 6 },
       ],
     },
     {
-      id: 'ram',
-      title: 'System RAM',
-      headline: '4 TB',
-      color: '#5bc0be',
-      items: [{ label: 'laptops with 16 GB of RAM', count: 256 }],
-    },
-    {
-      id: 'storage',
-      title: 'Model files on disk (raw weights)',
-      headline: '~2 TB',
+      id: 'daily',
+      title: '1 million daily users (upper end)',
+      headline: '3,000 GPUs · 5 MW',
       color: '#f4a261',
-      items: [{ label: 'laptops with a 512 GB drive, filled with just the model', count: 4 }],
+      items: [
+        { label: 'DGX servers', count: 375 },
+        { label: 'homes’ electricity', count: 12500 },
+      ],
     },
     {
-      id: 'cpu',
-      title: 'CPU cores',
-      headline: '224 cores',
-      color: '#3a86ff',
-      items: [{ label: 'laptops with 8 cores', count: 28 }],
+      id: 'live',
+      title: '1 million at the same time (upper end)',
+      headline: '50,000 GPUs · 90 MW',
+      color: '#5bc0be',
+      items: [
+        { label: 'DGX servers', count: 6250 },
+        { label: 'homes’ electricity', count: 225000 },
+      ],
+    },
+    {
+      id: 'train',
+      title: 'Training cluster',
+      headline: '100,000 GPUs · 180 MW',
+      color: '#9d4edd',
+      items: [
+        { label: 'gaming graphics cards (RTX 5090) for the same AI compute', count: 537000 },
+        { label: 'homes’ electricity', count: 450000 },
+        { label: 'DGX servers (18 PB of GPU memory)', count: 12500 },
+      ],
     },
   ] as RealityComparison[],
   alsoRequired:
-    'Also required: NVLink inside servers, 400 Gb/s-class networking between servers, fast NVMe storage and a supported inference stack.',
+    'Also required: NVLink inside servers, 400 Gb/s-class networking between servers, fast NVMe storage, cooling and a supported inference stack.',
   caveat:
-    'Everyday comparisons are illustrative and rounded; the graphics card figure compares peak low-precision AI compute only, not memory or interconnect. Planning assumption, not a specification of any named vendor model. Inference only. Long contexts may need more GPUs; a second replica doubles these figures.',
-};
-
-export const scaleUp = {
-  button: 'And that is only one copy. What changes?',
-  title: 'Same copy, new conditions',
-  sub: 'Many users need many copies. Training the model needs far more.',
-  cards: [
-    { id: 'one', color: '#5bc0be', title: 'One copy', condition: 'What we just saw', value: '16 GPUs', note: '≈ 29 kW', real: ['≈ 4 home EV chargers', '≈ 70 homes’ electricity'] },
-    {
-      id: 'users',
-      color: '#f4a261',
-      title: 'Many users',
-      condition: 'If 1,000 copies run in parallel',
-      value: '16,000 GPUs',
-      note: '≈ 29 MW',
-      real: ['≈ 4,000 home EV chargers', '≈ 70,000 homes’ electricity'],
-    },
-    {
-      id: 'training',
-      color: '#9d4edd',
-      title: 'Training it',
-      condition: 'Weeks to months on a huge cluster',
-      value: '20,000 to 50,000 GPUs',
-      note: '≈ 36 to 90 MW',
-      real: ['≈ 2,500 to 6,250 servers', '≈ 90,000 to 225,000 homes’ electricity'],
-    },
-  ],
-  caveat:
-    'Illustrative multiplication of the same 16×B200 example (about 1.8 kW per GPU, IT power only). A real service needs hundreds to thousands of copies, depending on users, speed and context length. Homes: about 0.4 kW average per EU household.',
+    'Illustrative and rounded, not the configuration of any named lab. IT power only. Homes: about 0.4 kW average per EU household. Graphics card figure compares peak low-precision AI compute only. A million users at once is the heavy case; real traffic is spread out and batched.',
 };
 
 /* ───────────── 08 Reality + packages ───────────── */

@@ -26,7 +26,7 @@ import {
   speakers,
   speakersOrg,
   stackReality,
-  scaleUp,
+  stackIntro,
   ibmFronts,
   timelineEvents,
   type Chapter,
@@ -780,9 +780,9 @@ function SpecVisual({ accent }: { accent: string }) {
 /* ───────────── 07 Stack ───────────── */
 function StackVisual({ accent }: { accent: string }) {
   const [showReal, setShowReal] = useState(false);
-  const [showScale, setShowScale] = useState(false);
   return (
     <div className="flex flex-col gap-4">
+      <p className="text-sm text-muted">{stackIntro}</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {frontierStats.map((s) => (
           <StatCard key={s.id} value={s.value} label={s.label} note={s.note} color={s.color} />
@@ -816,44 +816,6 @@ function StackVisual({ accent }: { accent: string }) {
               </div>
             );
           })}
-        </motion.div>
-      )}
-      {showReal && !showScale && (
-        <button
-          type="button"
-          onClick={() => setShowScale(true)}
-          className="w-fit cursor-pointer rounded-full px-5 py-2 text-sm font-semibold text-[#060b18]"
-          style={{ background: accent }}
-        >
-          {scaleUp.button}
-        </button>
-      )}
-      {showScale && (
-        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-3">
-          <div>
-            <p className="text-lg font-semibold leading-snug text-white">{scaleUp.title}</p>
-            <p className="text-sm text-muted">{scaleUp.sub}</p>
-          </div>
-          <div className="grid gap-3 md:grid-cols-3">
-            {scaleUp.cards.map((c) => (
-              <div key={c.id} className="glass rounded-2xl border p-4" style={{ borderColor: `${c.color}44`, background: `${c.color}0f` }}>
-                <p className="mono text-[0.68rem] uppercase tracking-wider text-muted">{c.title}</p>
-                <p className="mt-0.5 text-[0.78rem] text-slate-300">{c.condition}</p>
-                <p className="mono mt-2 text-2xl font-semibold leading-tight sm:text-3xl" style={{ color: c.color }}>
-                  {c.value}
-                </p>
-                <p className="mono text-lg font-semibold" style={{ color: c.color }}>
-                  {c.note}
-                </p>
-                <ul className="mt-2 flex flex-col gap-1 text-sm text-slate-100">
-                  {c.real.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <p className="text-[0.7rem] leading-snug text-muted">{scaleUp.caveat}</p>
         </motion.div>
       )}
       <p className="text-xs leading-relaxed text-muted">
