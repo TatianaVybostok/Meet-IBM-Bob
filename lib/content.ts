@@ -109,7 +109,7 @@ const baseChapters: Omit<Chapter, 'notes' | 'ask'>[] = [
     body: 'Everyone expects a magic speed-up. Researchers measured it on real projects. Here is what they found, and what it means for you as a builder.',
     tag: 'Evidence and the shift',
     accent: '#9d4edd',
-    source: 'METR (July 2025); Paradis et al., Google (2024); Sarkar, University of Chicago (2026); Google I/O, 19 May 2026.',
+    source: 'METR (2025, 2026); Paradis et al., Google (2024); CMU (2026); Sarkar, University of Chicago (2026); Google I/O, 19 May 2026.',
   },
   {
     id: 'bob',
@@ -734,6 +734,40 @@ export const speedQuestion = {
     'METR, “Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity”, July 2025. Paradis et al., Google, “How much does AI impact development speed? An enterprise-based randomized controlled trial”, 2024.',
 };
 
+export const newerStudies = {
+  title: 'In 2026, newer studies added more evidence',
+  sub: 'Newer tools, bigger samples, and the same message: speed is not the whole story.',
+  studies: [
+    {
+      id: 'metr2026',
+      name: 'METR follow-up, February 2026',
+      result: 'About 18% or 4% faster',
+      sub: 'Returning developers vs newly recruited developers',
+      color: '#3a86ff',
+      rows: [
+        ['Who', '57 experienced open-source developers, 800+ real tasks, late-2025 AI tools'],
+        ['Result', 'Returning developers about 18% faster, new developers about 4% faster'],
+        ['Limit', 'Both ranges include zero. METR calls the estimate unreliable: developers skipped tasks they did not want to do without AI'],
+      ],
+    },
+    {
+      id: 'cmu2026',
+      name: 'Carnegie Mellon, March 2026',
+      result: 'Output +281%, then +48%',
+      sub: 'Lines of code added in month one and month two',
+      color: '#f4a261',
+      rows: [
+        ['Who', '806 GitHub projects that adopted Cursor, compared with matched projects that did not'],
+        ['Result', 'The gain did not last: code grew more complex and quality problems piled up'],
+        ['Limit', 'Measures code added, not hours or business value. Quasi-experimental, not a randomized trial'],
+      ],
+    },
+  ],
+  takeaway: 'Speed may be improving, but fast output is not the same as good, lasting work. Checking and owning the result still matters.',
+  source:
+    'METR, “We are Changing our Developer Productivity Experiment Design”, 24 Feb 2026. Carnegie Mellon University, School of Computer Science, “The Hidden Cost of AI Speed”, 4 Mar 2026.',
+};
+
 export const shiftHeadline = {
   title: 'What actually changes for you as a builder',
   sub: 'Writing the code was never the hard part: owning the result is.',
@@ -754,7 +788,7 @@ export const shiftPoints: ShiftPoint[] = [
     title: 'Speed',
     text: 'Idea to a working prototype in hours, not weeks. Any discipline can build, not just computer scientists.',
     evidence: 'Gains show up on well-defined work and on code you do not know by heart. In familiar, mature code, AI can slow you down.',
-    source: 'What the two studies above show: Google, 2024 and METR, 2025',
+    source: 'What the studies above show: Google 2024, METR 2025 and 2026, CMU 2026',
     color: '#2ec4b6',
   },
   {
@@ -769,8 +803,8 @@ export const shiftPoints: ShiftPoint[] = [
     id: 'responsibility',
     title: 'Responsibility',
     text: 'AI can generate code; you still decide whether it solves the right problem and is safe to ship.',
-    evidence: 'Experienced developers accepted fewer than 44% of AI suggestions, so checking and fixing the output was real work.',
-    source: 'METR, July 2025',
+    evidence: 'Experienced developers accepted fewer than 44% of AI suggestions. In 806 Cursor projects, early speed gains faded as quality problems piled up.',
+    source: 'METR, July 2025; Carnegie Mellon, March 2026',
     color: '#f4a261',
   },
 ];
