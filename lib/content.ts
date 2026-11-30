@@ -139,10 +139,10 @@ const baseChapters: Omit<Chapter, 'notes' | 'ask'>[] = [
     rail: 'Under the hood',
     pill: '08 / What runs underneath',
     title: 'What does it take to run a frontier AI model?',
-    body: 'AI feels weightless on your screen. Underneath, it lives in hardware the size of a small data centre. Here is that footprint in laptops, kettles and everyday gear.',
-    tag: 'Laptops, kettles and more',
+    body: 'AI feels weightless on your screen. Underneath, it lives in hardware the size of a small data centre. First one copy of a model, then what changes with many users and with training.',
+    tag: 'From one copy to training',
     accent: '#ff6b4a',
-    source: 'Reference configuration, not a minimum or a specific vendor model. Everyday comparisons (laptops, kettles, chargers) are illustrative.',
+    source: 'Reference configuration, not a minimum or a specific vendor model. Everyday comparisons and the scale-up are illustrative multiplications of the same example.',
     wide: true,
   },
   {
@@ -1071,6 +1071,35 @@ export const stackReality = {
     'Also required: NVLink inside servers, 400 Gb/s-class networking between servers, fast NVMe storage and a supported inference stack.',
   caveat:
     'Everyday comparisons are illustrative and rounded; the graphics card figure compares peak low-precision AI compute only, not memory or interconnect. Planning assumption, not a specification of any named vendor model. Inference only. Long contexts may need more GPUs; a second replica doubles these figures.',
+};
+
+export const scaleUp = {
+  button: 'And that is only one copy. What changes?',
+  title: 'Same copy, new conditions',
+  sub: 'Many users need many copies. Training the model needs far more.',
+  cards: [
+    { id: 'one', color: '#5bc0be', title: 'One copy', condition: 'What we just saw', value: '16 GPUs', note: '≈ 29 kW', real: ['≈ 4 home EV chargers', '≈ 70 homes’ electricity'] },
+    {
+      id: 'users',
+      color: '#f4a261',
+      title: 'Many users',
+      condition: 'If 1,000 copies run in parallel',
+      value: '16,000 GPUs',
+      note: '≈ 29 MW',
+      real: ['≈ 4,000 home EV chargers', '≈ 70,000 homes’ electricity'],
+    },
+    {
+      id: 'training',
+      color: '#9d4edd',
+      title: 'Training it',
+      condition: 'Weeks to months on a huge cluster',
+      value: '20,000 to 50,000 GPUs',
+      note: '≈ 36 to 90 MW',
+      real: ['≈ 2,500 to 6,250 servers', '≈ 90,000 to 225,000 homes’ electricity'],
+    },
+  ],
+  caveat:
+    'Illustrative multiplication of the same 16×B200 example (about 1.8 kW per GPU, IT power only). A real service needs hundreds to thousands of copies, depending on users, speed and context length. Homes: about 0.4 kW average per EU household.',
 };
 
 /* ───────────── 08 Reality + packages ───────────── */
