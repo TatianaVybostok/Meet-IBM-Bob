@@ -1009,10 +1009,58 @@ export const stackIntro =
   'Illustrative scenario: a 3-trillion-parameter model with 8-bit weights. Frontier labs do not publish their real numbers.';
 
 export const frontierStats = [
-  { id: 'copy', value: '24×B200', label: 'One serving copy of the model', note: '3 servers · 4.32 TB GPU memory · ~43 kW', color: '#ff6b4a' },
-  { id: 'daily', value: '300–3,000×B200', label: 'Serving 1 million daily users', note: '10 requests a day each · ≈ 0.5 to 5 MW', color: '#f4a261' },
-  { id: 'live', value: '20–50K×B200', label: 'A million people generating at the same time', note: '≈ 36 to 90 MW', color: '#5bc0be' },
-  { id: 'train', value: '50–100K×B200', label: 'The training cluster', note: '≈ 3 to 5 months · ≈ 90 to 180 MW', color: '#9d4edd' },
+  {
+    id: 'copy',
+    value: '24×B200',
+    label: 'One serving copy of the model',
+    note: '3 DGX servers, weights ≈ 3 TB',
+    color: '#ff6b4a',
+    rows: [
+      ['Power', '≈ 43 kW'],
+      ['Energy', '≈ 1,000 kWh a day'],
+      ['GPU memory', '4.32 TB'],
+      ['CPU', '336 cores · 6 TB RAM'],
+    ],
+  },
+  {
+    id: 'daily',
+    value: '300–3,000×B200',
+    label: 'Serving 1 million daily users',
+    note: '≈ 40 to 375 servers, 10 requests a day each',
+    color: '#f4a261',
+    rows: [
+      ['Power', '≈ 0.5 to 5 MW'],
+      ['Energy', '≈ 13 to 130 MWh a day'],
+      ['GPU memory', '≈ 54 to 540 TB'],
+      ['CPU', '≈ 4,200 to 42,000 cores'],
+    ],
+  },
+  {
+    id: 'live',
+    value: '20–50K×B200',
+    label: 'A million people generating at the same time',
+    note: '≈ 2,500 to 6,250 servers',
+    color: '#5bc0be',
+    rows: [
+      ['Power', '≈ 36 to 90 MW'],
+      ['Energy', '≈ 0.9 to 2.2 GWh a day'],
+      ['GPU memory', '≈ 3.6 to 9 PB'],
+      ['CPU', '≈ 280,000 to 700,000 cores'],
+    ],
+  },
+  {
+    id: 'train',
+    value: '50–100K×B200',
+    label: 'The training cluster',
+    note: '≈ 6,250 to 12,500 servers, 3 to 5 months',
+    color: '#9d4edd',
+    rows: [
+      ['Power', '≈ 90 to 180 MW'],
+      ['Energy', '≈ 340 GWh per run'],
+      ['GPU memory', '≈ 9 to 18 PB'],
+      ['CPU', '≈ 0.7 to 1.4 million cores'],
+    ],
+  },
 ];
 
 export interface RealityItem {
@@ -1076,7 +1124,7 @@ export const stackReality = {
   alsoRequired:
     'Also required: NVLink inside servers, 400 Gb/s-class networking between servers, fast NVMe storage, cooling and a supported inference stack.',
   caveat:
-    'Illustrative and rounded, not the configuration of any named lab. IT power only. Homes: about 0.4 kW average per EU household. Graphics card figure compares peak low-precision AI compute only. A million users at once is the heavy case; real traffic is spread out and batched.',
+    'Illustrative and rounded, not the configuration of any named lab. Power and energy are IT only: cooling adds roughly 20% more (about 400 GWh per training run). Homes: about 0.4 kW average per EU household. Graphics card figure compares peak low-precision AI compute only. A million users at once is the heavy case; real traffic is spread out and batched.',
 };
 
 /* ───────────── 08 Reality + packages ───────────── */
@@ -1134,40 +1182,36 @@ export const futureTiles: Tile[] = [
     color: '#3a86ff',
     detail: 'Agents stop waiting for your prompt. They react to live events, inside rules people set.',
     groups: [
-      { title: 'Healthcare (example)', items: ['Patient readings change', 'Agent drafts an alert'] },
-      { title: 'Retail (example)', items: ['A competitor drops a price', 'Agent proposes a response'] },
-      { title: 'Banking (example)', items: ['A payment looks unusual', 'Agent holds it in real time'] },
+      { title: 'Healthcare', items: ['Readings change', 'Agent drafts an alert'] },
+      { title: 'Banking', items: ['Payment looks odd', 'Agent holds it'] },
     ],
-    points: [
-      'Gartner: 15% of daily work decisions autonomous by 2028',
-      'Gartner: 40%+ of agentic AI projects cancelled by 2027',
-    ],
+    points: ['Gartner: 40%+ of agentic AI projects cancelled by 2027'],
     badge: 'Sources: Confluent, IBM, Gartner',
   },
   {
     id: 'five-years',
     title: 'In 5 years',
-    short: 'IBM’s 2030: quantum and AI together',
+    short: 'AI first, quantum joins in',
     color: '#2ec4b6',
-    detail: 'By 2030, IBM plans quantum and AI inside the same system.',
+    detail: 'AI is everyday. Quantum starts to work next to it, in the same workflow.',
     groups: [
-      { title: 'Quantum (roadmap)', items: ['Starling, 2029: first fault-tolerant system', '200 logical qubits'] },
-      { title: 'Together', items: ['Quantum runs next to CPUs and GPUs', 'AI agents manage the workflow'] },
-      { title: 'Executives (IBM study)', items: ['59%: quantum-enabled AI will transform their industry by 2030', 'Only 27% expect to use quantum by then'] },
+      { title: 'AI', items: ['Agents are normal coworkers'] },
+      { title: 'Quantum (IBM roadmap)', items: ['2029: Starling, 200 logical qubits'] },
+      { title: 'Executives (IBM study)', items: ['59% expect quantum-enabled AI to transform their industry by 2030'] },
     ],
-    points: ['Encryption (RSA, elliptic curve): deprecated after 2030, disallowed after 2035. Migrate now.'],
+    points: ['Do now: plan the move to quantum-safe encryption (NIST: RSA deprecated after 2030)'],
     badge: 'Sources: IBM Quantum Roadmap, IBM IBV “Enterprise 2030”, NIST IR 8547',
   },
   {
     id: 'ten-years',
     title: 'In 10 years',
-    short: 'Honestly uncertain',
+    short: 'AI and quantum combined',
     color: '#9d4edd',
-    detail: 'Nobody knows. Roadmaps show intent, not outcomes. The tools will change again.',
+    detail: 'Together they could solve problems neither can alone. A possibility, not a promise.',
     groups: [
-      { title: 'Quantum (roadmap)', items: ['Blue Jay, 2033+: 2,000 logical qubits', 'Then: linked quantum computers'] },
-      { title: 'Potential', items: ['AI and quantum discover new molecules and materials', 'A possibility, not a promise'] },
-      { title: 'What stays human', items: ['Set the intent', 'Judge the result', 'Own the outcome'] },
+      { title: 'Potential', items: ['New medicines and materials', 'Harder optimisation problems'] },
+      { title: 'Quantum (IBM roadmap)', items: ['2033+: Blue Jay, 2,000 logical qubits'] },
+      { title: 'What stays human', items: ['Set the intent', 'Own the outcome'] },
     ],
     badge: 'Source: IBM Quantum Roadmap',
   },

@@ -163,7 +163,7 @@ function TileExplorer({
   );
 }
 
-function StatCard({ value, label, note, color }: { value: string; label: string; note: string; color: string }) {
+function StatCard({ value, label, note, color, rows }: { value: string; label: string; note: string; color: string; rows?: string[][] }) {
   return (
     <div
       className="glass rounded-2xl border p-4"
@@ -174,6 +174,16 @@ function StatCard({ value, label, note, color }: { value: string; label: string;
       </p>
       <p className="mt-1.5 text-sm font-medium leading-snug text-white">{label}</p>
       <p className="mt-1 text-xs leading-snug text-muted">{note}</p>
+      {rows && (
+        <dl className="mt-3 flex flex-col gap-1.5 border-t border-white/10 pt-2.5 text-[0.78rem] leading-snug">
+          {rows.map(([k, v]) => (
+            <div key={k}>
+              <dt className="mono text-[0.6rem] uppercase tracking-wider text-muted">{k}</dt>
+              <dd className="font-semibold text-slate-100">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </div>
   );
 }
@@ -785,7 +795,7 @@ function StackVisual({ accent }: { accent: string }) {
       <p className="text-sm text-muted">{stackIntro}</p>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {frontierStats.map((s) => (
-          <StatCard key={s.id} value={s.value} label={s.label} note={s.note} color={s.color} />
+          <StatCard key={s.id} value={s.value} label={s.label} note={s.note} color={s.color} rows={s.rows} />
         ))}
       </div>
       {!showReal && (
