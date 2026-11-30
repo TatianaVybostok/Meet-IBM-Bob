@@ -1204,15 +1204,16 @@ export const futureTiles: Tile[] = [
   {
     id: 'ten-years',
     title: 'In 10 years · 2036',
-    short: 'AI and quantum in one research process',
+    short: 'AI learns from quantum results',
     color: '#9d4edd',
-    detail: 'Parts of this collaboration already exist today. A possibility, not a promise.',
+    detail: 'Example: finding a battery material that charges faster and lasts as long. A scenario, not a promise.',
     groups: [
-      { title: 'The targets', items: ['IBM and Quantinuum: error-corrected systems around 2029', 'DARPA checks if value beats cost by 2033'] },
-      { title: 'Already today', items: ['Ostrava’s VLQ is linked to supercomputers KAROLINA and LUMI', 'Google Willow: machine learning helps stabilise a quantum chip'] },
-      { title: 'What stays human', items: ['Set the intent', 'Own the outcome'] },
+      { title: 'AI', items: ['Estimates thousands of candidates', 'Asks the quantum computer the questions that help most'] },
+      { title: 'Quantum', items: ['Models how electrons behave', 'Only if it proves a practical advantage here'] },
+      { title: 'The loop', items: ['Quantum results sharpen AI’s predictions', 'AI picks what to make and test', 'Lab results decide what to compute next'] },
+      { title: 'Success', items: ['Fewer tries to find a material that works in the lab'] },
     ],
-    badge: 'Sources: IBM, Quantinuum, DARPA QBI, IT4Innovations, Google Quantum AI',
+    badge: 'Illustrative scenario. Context: IBM, Quantinuum, DARPA QBI, IT4Innovations, Google Quantum AI',
   },
 ];
 
