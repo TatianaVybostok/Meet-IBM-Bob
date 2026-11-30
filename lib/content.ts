@@ -109,7 +109,7 @@ const baseChapters: Omit<Chapter, 'notes' | 'ask'>[] = [
     body: 'Everyone expects a magic speed-up. Researchers measured it on real projects. Here is what they found, and what it means for you as a builder.',
     tag: 'Evidence and the shift',
     accent: '#9d4edd',
-    source: 'METR (2025, 2026); Paradis et al., Google (2024); CMU (2026); Sarkar, University of Chicago (2026); Google I/O, 19 May 2026.',
+    source: 'METR (Feb 2026); Carnegie Mellon (Mar 2026); Sarkar, University of Chicago (2026); Google I/O, 19 May 2026.',
   },
   {
     id: 'bob',
@@ -698,48 +698,11 @@ export const guessOptions = [
 ] as const;
 
 export const speedQuestion = {
-  prompt: 'Developers were tested on real work, with and without AI assistants. Did AI make them faster?',
+  prompt: 'In 2026, researchers measured developers and real projects with and without AI tools. Did AI make them faster?',
   answers: [
     {
       id: 'metr',
-      label: 'Answer 1: slower',
-      name: 'METR, 2025',
-      result: 'Tasks took 19% longer',
-      sub: 'Developers had expected to be 24% faster',
-      color: '#ff6b4a',
-      rows: [
-        ['Who', '16 very experienced open-source developers'],
-        ['Work', 'Their own large codebases, which they had worked on for years'],
-        ['Measured', 'Time per task, with and without AI'],
-      ],
-    },
-    {
-      id: 'google',
-      label: 'Answer 2: faster',
-      name: 'Google, 2024',
-      result: 'About 21% faster',
-      sub: '96 minutes with AI, 114 minutes without',
-      color: '#2ec4b6',
-      rows: [
-        ['Who', '96 full-time Google software engineers'],
-        ['Work', 'One complex, enterprise-grade task, with AI code completion, smart paste and natural language to code'],
-        ['Measured', 'Time on the task (the confidence interval is large)'],
-      ],
-    },
-  ],
-  resolutionTitle: 'So the real answer: it depends',
-  resolution:
-    'On the task, on the person, on the tools, and on how clearly the work is described. Time lost to checking, fixing and re-prompting is friction, and clear instructions, good context and built-in checks reduce it.',
-  source:
-    'METR, “Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity”, July 2025. Paradis et al., Google, “How much does AI impact development speed? An enterprise-based randomized controlled trial”, 2024.',
-};
-
-export const newerStudies = {
-  title: 'In 2026, newer studies added more evidence',
-  sub: 'Newer tools, bigger samples, and the same message: speed is not the whole story.',
-  studies: [
-    {
-      id: 'metr2026',
+      label: 'Answer 1: a bit faster, maybe',
       name: 'METR follow-up, February 2026',
       result: 'About 18% or 4% faster',
       sub: 'Returning developers vs newly recruited developers',
@@ -751,7 +714,8 @@ export const newerStudies = {
       ],
     },
     {
-      id: 'cmu2026',
+      id: 'cmu',
+      label: 'Answer 2: faster, then not',
       name: 'Carnegie Mellon, March 2026',
       result: 'Output +281%, then +48%',
       sub: 'Lines of code added in month one and month two',
@@ -763,7 +727,9 @@ export const newerStudies = {
       ],
     },
   ],
-  takeaway: 'Speed may be improving, but fast output is not the same as good, lasting work. Checking and owning the result still matters.',
+  resolutionTitle: 'So the real answer: it depends',
+  resolution:
+    'Speed may be improving, but fast output is not the same as good, lasting work. Checking, testing and owning the result still matters.',
   source:
     'METR, “We are Changing our Developer Productivity Experiment Design”, 24 Feb 2026. Carnegie Mellon University, School of Computer Science, “The Hidden Cost of AI Speed”, 4 Mar 2026.',
 };
@@ -787,8 +753,8 @@ export const shiftPoints: ShiftPoint[] = [
     id: 'speed',
     title: 'Speed',
     text: 'Idea to a working prototype in hours, not weeks. Any discipline can build, not just computer scientists.',
-    evidence: 'Gains show up on well-defined work and on code you do not know by heart. In familiar, mature code, AI can slow you down.',
-    source: 'What the studies above show: Google 2024, METR 2025 and 2026, CMU 2026',
+    evidence: 'Early speed-ups look real but uncertain, and they can fade when code quality is not checked.',
+    source: 'METR, February 2026; Carnegie Mellon, March 2026',
     color: '#2ec4b6',
   },
   {
@@ -803,8 +769,8 @@ export const shiftPoints: ShiftPoint[] = [
     id: 'responsibility',
     title: 'Responsibility',
     text: 'AI can generate code; you still decide whether it solves the right problem and is safe to ship.',
-    evidence: 'Experienced developers accepted fewer than 44% of AI suggestions. In 806 Cursor projects, early speed gains faded as quality problems piled up.',
-    source: 'METR, July 2025; Carnegie Mellon, March 2026',
+    evidence: 'In 806 Cursor projects, early speed gains faded as complexity and quality problems piled up. Checking the result is real work.',
+    source: 'Carnegie Mellon, March 2026',
     color: '#f4a261',
   },
 ];

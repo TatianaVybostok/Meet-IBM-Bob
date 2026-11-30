@@ -15,7 +15,6 @@ import {
   joinSteps,
   ladderTask,
   speedQuestion,
-  newerStudies,
   shiftHeadline,
   shiftPoints,
   packages,
@@ -617,7 +616,7 @@ function LadderVisual() {
 
 /* ───────────── 04 Reality check ───────────── */
 function NumbersVisual({ accent }: { accent: string }) {
-  const [tab, setTab] = useState<'metr' | 'new' | 'shift'>('metr');
+  const [tab, setTab] = useState<'metr' | 'shift'>('metr');
   const [guess, setGuess] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
   return (
@@ -625,7 +624,6 @@ function NumbersVisual({ accent }: { accent: string }) {
       <Segmented
         options={[
           { id: 'metr', label: 'Is AI making us work faster?' },
-          { id: 'new', label: '2026: newer studies' },
           { id: 'shift', label: 'What changes for you' },
         ]}
         value={tab}
@@ -705,36 +703,6 @@ function NumbersVisual({ accent }: { accent: string }) {
               <p className="text-[0.7rem] leading-snug text-muted">Sources: {speedQuestion.source}</p>
             </motion.div>
           )}
-        </div>
-      ) : tab === 'new' ? (
-        <div className="glass flex flex-col gap-4 rounded-2xl border border-white/10 p-5">
-          <div>
-            <p className="text-lg font-semibold leading-snug text-white">{newerStudies.title}</p>
-            <p className="text-sm text-muted">{newerStudies.sub}</p>
-          </div>
-          <div className="grid gap-2.5 sm:grid-cols-2">
-            {newerStudies.studies.map((it) => (
-              <div key={it.id} className="rounded-xl border p-3" style={{ borderColor: `${it.color}55`, background: `${it.color}0f` }}>
-                <p className="text-sm font-semibold text-white">{it.name}</p>
-                <p className="text-lg font-bold leading-tight" style={{ color: it.color }}>
-                  {it.result}
-                </p>
-                <p className="text-[0.78rem] text-slate-300">{it.sub}</p>
-                <dl className="mt-1.5 flex flex-col gap-1 text-[0.78rem] leading-snug text-slate-200">
-                  {it.rows.map(([k, val]) => (
-                    <div key={k}>
-                      <dt className="mono inline text-[0.6rem] uppercase tracking-wider text-muted">{k}: </dt>
-                      <dd className="inline">{val}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ))}
-          </div>
-          <div className="rounded-xl bg-white/5 px-3 py-2.5">
-            <p className="text-sm leading-snug text-slate-100">{newerStudies.takeaway}</p>
-          </div>
-          <p className="text-[0.7rem] leading-snug text-muted">Sources: {newerStudies.source}</p>
         </div>
       ) : (
         <div className="flex flex-col gap-3">
