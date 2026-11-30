@@ -1029,14 +1029,11 @@ export interface RealityComparison {
 export const stackReality = {
   comparisons: [
     {
-      id: 'vram',
-      title: 'GPU memory (the AI’s working space)',
-      headline: '2,880 GB',
+      id: 'gpus',
+      title: 'GPU power (the AI’s engine)',
+      headline: '16×B200',
       color: '#ff6b4a',
-      items: [
-        { label: 'laptops with 16 GB of memory', count: 180 },
-        { label: 'gaming graphics cards (24 GB)', count: 120 },
-      ],
+      items: [{ label: 'gaming graphics cards (RTX 5090) for the same AI compute', count: 86 }],
     },
     {
       id: 'power',
@@ -1073,7 +1070,7 @@ export const stackReality = {
   alsoRequired:
     'Also required: NVLink inside servers, 400 Gb/s-class networking between servers, fast NVMe storage and a supported inference stack.',
   caveat:
-    'Everyday comparisons are illustrative and rounded. Planning assumption, not a specification of any named vendor model. Inference only. Long contexts may need more GPUs; a second replica doubles these figures.',
+    'Everyday comparisons are illustrative and rounded; the graphics card figure compares peak low-precision AI compute only, not memory or interconnect. Planning assumption, not a specification of any named vendor model. Inference only. Long contexts may need more GPUs; a second replica doubles these figures.',
 };
 
 /* ───────────── 08 Reality + packages ───────────── */
