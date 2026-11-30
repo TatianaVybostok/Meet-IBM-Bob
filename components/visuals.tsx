@@ -687,7 +687,7 @@ function NumbersVisual({ accent }: { accent: string }) {
             <p className="mt-0.5 text-sm leading-snug text-slate-100">{speedQuestion.resolution}</p>
           </div>
           <p className="text-[0.7rem] leading-snug text-muted">Sources: {speedQuestion.source}</p>
-        </motion.div>
+          </motion.div>
       )}
     </div>
   );
@@ -777,7 +777,8 @@ function SpecVisual({ accent }: { accent: string }) {
 }
 
 /* ───────────── 07 Stack ───────────── */
-function StackVisual() {
+function StackVisual({ accent }: { accent: string }) {
+  const [showReal, setShowReal] = useState(false);
   return (
     <div className="flex flex-col gap-4">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -785,24 +786,36 @@ function StackVisual() {
           <StatCard key={s.id} value={s.value} label={s.label} note={s.note} color={s.color} />
         ))}
       </div>
-      <div className="grid gap-3 md:grid-cols-2">
-        {stackReality.comparisons.map((c) => {
-          const max = Math.max(...c.items.map((i) => i.count));
-          return (
-            <div key={c.id} className="glass flex flex-col gap-3 rounded-2xl border p-5" style={{ borderColor: `${c.color}44` }}>
-              <div className="flex items-baseline justify-between gap-3">
-                <p className="mono text-[0.68rem] uppercase tracking-wider text-muted">{c.title}</p>
-                <p className="mono text-lg font-semibold" style={{ color: c.color }}>
-                  {c.headline}
-                </p>
+      {!showReal && (
+        <button
+          type="button"
+          onClick={() => setShowReal(true)}
+          className="w-fit cursor-pointer rounded-full px-5 py-2 text-sm font-semibold text-[#060b18]"
+          style={{ background: accent }}
+        >
+          What does that mean in real life?
+        </button>
+      )}
+      {showReal && (
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="grid gap-3 md:grid-cols-2">
+          {stackReality.comparisons.map((c) => {
+            const max = Math.max(...c.items.map((i) => i.count));
+            return (
+              <div key={c.id} className="glass flex flex-col gap-3 rounded-2xl border p-5" style={{ borderColor: `${c.color}44` }}>
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="mono text-[0.68rem] uppercase tracking-wider text-muted">{c.title}</p>
+                  <p className="mono text-lg font-semibold" style={{ color: c.color }}>
+                    {c.headline}
+                  </p>
+                </div>
+                {c.items.map((i) => (
+                  <Bar key={i.label} label={`≈ ${i.count.toLocaleString('en-US')} ${i.label}`} value={i.count} max={max} color={c.color} />
+                ))}
               </div>
-              {c.items.map((i) => (
-                <Bar key={i.label} label={`≈ ${i.count.toLocaleString('en-US')} ${i.label}`} value={i.count} max={max} color={c.color} />
-              ))}
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </motion.div>
+      )}
       <p className="text-xs leading-relaxed text-muted">
         {stackReality.alsoRequired} {stackReality.caveat}
       </p>
@@ -965,7 +978,7 @@ export function ChapterVisual({ chapter }: { chapter: Chapter }) {
       case 'spec':
         return <SpecVisual accent={chapter.accent} />;
       case 'stack':
-        return <StackVisual />;
+        return <StackVisual accent={chapter.accent} />;
       case 'packages':
         return <PackagesVisual accent={chapter.accent} />;
       case 'future':
