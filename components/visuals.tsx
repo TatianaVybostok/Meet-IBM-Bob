@@ -15,8 +15,6 @@ import {
   joinSteps,
   ladderTask,
   speedQuestion,
-  shiftHeadline,
-  shiftPoints,
   packages,
   quantumExplainer,
   researchLabs,
@@ -616,115 +614,80 @@ function LadderVisual() {
 
 /* ───────────── 04 Reality check ───────────── */
 function NumbersVisual({ accent }: { accent: string }) {
-  const [tab, setTab] = useState<'metr' | 'shift'>('metr');
   const [guess, setGuess] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
   return (
-    <div className="flex flex-col gap-4">
-      <Segmented
-        options={[
-          { id: 'metr', label: 'Is AI making us work faster?' },
-          { id: 'shift', label: 'What changes for you' },
-        ]}
-        value={tab}
-        onChange={setTab}
-        accent={accent}
-      />
-      {tab === 'metr' ? (
-        <div className="glass flex flex-col gap-4 rounded-2xl border border-white/10 p-5">
-          <p className="text-[0.98rem] font-semibold text-white">{speedQuestion.prompt}</p>
-          <div className="grid gap-2.5 sm:grid-cols-3" role="group" aria-label="Your guess">
-            {guessOptions.map((o) => {
-              const on = guess === o.id;
-              return (
-                <motion.button
-                  key={o.id}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => {
-                    setGuess(o.id);
-                    setRevealed(false);
-                  }}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={spring}
-                  className="cursor-pointer rounded-xl border px-3 py-3 text-sm font-semibold"
-                  style={{
-                    borderColor: on ? accent : 'rgba(255,255,255,0.12)',
-                    background: on ? `${accent}26` : 'rgba(255,255,255,0.04)',
-                  }}
-                >
-                  {o.label}
-                </motion.button>
-              );
-            })}
-          </div>
-          <button
-            type="button"
-            disabled={!guess}
-            onClick={() => setRevealed(true)}
-            className="w-fit cursor-pointer rounded-full px-5 py-2 text-sm font-semibold text-[#060b18] disabled:cursor-not-allowed disabled:opacity-40"
-            style={{ background: accent }}
-          >
-            Reveal the answers
-          </button>
-          {revealed && (
-            <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-3">
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                {speedQuestion.answers.map((it) => (
-                  <div
-                    key={it.id}
-                    className="rounded-xl border p-3"
-                    style={{ borderColor: `${it.color}55`, background: `${it.color}0f` }}
-                  >
-                    <p className="mono text-[0.62rem] font-semibold uppercase tracking-wider" style={{ color: it.color }}>
-                      {it.label}
-                    </p>
-                    <p className="mt-0.5 text-sm font-semibold text-white">{it.name}</p>
-                    <p className="text-lg font-bold leading-tight" style={{ color: it.color }}>
-                      {it.result}
-                    </p>
-                    <p className="text-[0.78rem] text-slate-300">{it.sub}</p>
-                    <dl className="mt-1.5 flex flex-col gap-1 text-[0.78rem] leading-snug text-slate-200">
-                      {it.rows.map(([k, val]) => (
-                        <div key={k}>
-                          <dt className="mono inline text-[0.6rem] uppercase tracking-wider text-muted">{k}: </dt>
-                          <dd className="inline">{val}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                ))}
-              </div>
-              <div className="rounded-xl bg-white/5 px-3 py-2.5">
-                <p className="text-sm font-semibold text-white">{speedQuestion.resolutionTitle}</p>
-                <p className="mt-0.5 text-sm leading-snug text-slate-100">{speedQuestion.resolution}</p>
-              </div>
-              <p className="text-[0.7rem] leading-snug text-muted">Sources: {speedQuestion.source}</p>
-            </motion.div>
-          )}
-        </div>
-      ) : (
-        <div className="flex flex-col gap-3">
-          <div>
-            <p className="text-lg font-semibold leading-snug text-white">{shiftHeadline.title}</p>
-            <p className="text-sm text-muted">{shiftHeadline.sub}</p>
-          </div>
-          {shiftPoints.map((p) => (
-            <div
-              key={p.id}
-              className="glass rounded-xl border p-3.5"
-              style={{ borderColor: `${p.color}55`, background: `${p.color}0f` }}
+    <div className="glass flex flex-col gap-4 rounded-2xl border border-white/10 p-5">
+      <p className="text-[0.98rem] font-semibold text-white">{speedQuestion.prompt}</p>
+      <div className="grid gap-2.5 sm:grid-cols-3" role="group" aria-label="Your guess">
+        {guessOptions.map((o) => {
+          const on = guess === o.id;
+          return (
+            <motion.button
+              key={o.id}
+              type="button"
+              aria-pressed={on}
+              onClick={() => {
+                setGuess(o.id);
+                setRevealed(false);
+              }}
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={spring}
+              className="cursor-pointer rounded-xl border px-3 py-3 text-sm font-semibold"
+              style={{
+                borderColor: on ? accent : 'rgba(255,255,255,0.12)',
+                background: on ? `${accent}26` : 'rgba(255,255,255,0.04)',
+              }}
             >
-              <p className="mono text-[0.68rem] font-semibold uppercase tracking-wider" style={{ color: p.color }}>
-                {p.title}
-              </p>
-              <p className="mt-1 text-sm leading-snug text-slate-100">{p.text}</p>
-              <p className="mt-1.5 text-[0.78rem] leading-snug text-slate-300">{p.evidence}</p>
-              <p className="text-[0.68rem] leading-snug text-muted">{p.source}</p>
-            </div>
-          ))}
-        </div>
+              {o.label}
+            </motion.button>
+          );
+        })}
+      </div>
+      <button
+        type="button"
+        disabled={!guess}
+        onClick={() => setRevealed(true)}
+        className="w-fit cursor-pointer rounded-full px-5 py-2 text-sm font-semibold text-[#060b18] disabled:cursor-not-allowed disabled:opacity-40"
+        style={{ background: accent }}
+      >
+        Reveal the answers
+      </button>
+      {revealed && (
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-3">
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            {speedQuestion.answers.map((it) => (
+              <div
+                key={it.id}
+                className="rounded-xl border p-3"
+                style={{ borderColor: `${it.color}55`, background: `${it.color}0f` }}
+              >
+                <p className="mono text-[0.62rem] font-semibold uppercase tracking-wider" style={{ color: it.color }}>
+                  {it.label}
+                </p>
+                <p className="mt-0.5 text-sm font-semibold text-white">{it.name}</p>
+                <p className="text-lg font-bold leading-tight" style={{ color: it.color }}>
+                  {it.result}
+                </p>
+                <p className="text-[0.78rem] text-slate-300">{it.sub}</p>
+                <dl className="mt-1.5 flex flex-col gap-1 text-[0.78rem] leading-snug text-slate-200">
+                  {it.rows.map(([k, val]) => (
+                    <div key={k}>
+                      <dt className="mono inline text-[0.6rem] uppercase tracking-wider text-muted">{k}: </dt>
+                      <dd className="inline">{val}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+          <div className="rounded-xl bg-white/5 px-3 py-2.5">
+            <p className="text-sm font-semibold text-white">{speedQuestion.resolutionTitle}</p>
+            <p className="mt-0.5 text-sm leading-snug text-slate-100">{speedQuestion.resolution}</p>
+          </div>
+          <p className="text-[0.7rem] leading-snug text-muted">Sources: {speedQuestion.source}</p>
+        </motion.div>
       )}
     </div>
   );

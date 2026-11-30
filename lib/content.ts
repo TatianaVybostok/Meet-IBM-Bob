@@ -106,10 +106,10 @@ const baseChapters: Omit<Chapter, 'notes' | 'ask'>[] = [
     rail: 'Reality check',
     pill: '05 / Reality check',
     title: 'Does AI really make developers faster?',
-    body: 'Everyone expects a magic speed-up. Researchers measured it on real projects. Here is what they found, and what it means for you as a builder.',
-    tag: 'Evidence and the shift',
+    body: 'Everyone expects a magic speed-up. Researchers measured it on real projects in 2026. Here is what they found.',
+    tag: 'What the 2026 studies show',
     accent: '#9d4edd',
-    source: 'METR (Feb 2026); Carnegie Mellon (Mar 2026); Sarkar, University of Chicago (2026); Google I/O, 19 May 2026.',
+    source: 'METR (Feb 2026); Carnegie Mellon (Mar 2026).',
   },
   {
     id: 'bob',
@@ -729,51 +729,10 @@ export const speedQuestion = {
   ],
   resolutionTitle: 'So the real answer: it depends',
   resolution:
-    'Speed may be improving, but fast output is not the same as good, lasting work. Checking, testing and owning the result still matters.',
+    'Speed may be improving, but fast output is not the same as good, lasting work. Your job as a builder: set the intent, check the result, own the quality.',
   source:
     'METR, “We are Changing our Developer Productivity Experiment Design”, 24 Feb 2026. Carnegie Mellon University, School of Computer Science, “The Hidden Cost of AI Speed”, 4 Mar 2026.',
 };
-
-export const shiftHeadline = {
-  title: 'What actually changes for you as a builder',
-  sub: 'Writing the code was never the hard part: owning the result is.',
-};
-
-export interface ShiftPoint {
-  id: string;
-  title: string;
-  text: string;
-  evidence: string;
-  source: string;
-  color: string;
-}
-
-export const shiftPoints: ShiftPoint[] = [
-  {
-    id: 'speed',
-    title: 'Speed',
-    text: 'Idea to a working prototype in hours, not weeks. Any discipline can build, not just computer scientists.',
-    evidence: 'Early speed-ups look real but uncertain, and they can fade when code quality is not checked.',
-    source: 'METR, February 2026; Carnegie Mellon, March 2026',
-    color: '#2ec4b6',
-  },
-  {
-    id: 'role',
-    title: 'Your role',
-    text: 'You stop typing every line and start directing: set intent, judge the result, own the quality.',
-    evidence: 'After Cursor’s agent became the default, companies merged 39% more pull requests, and effort shifted from writing code to planning and supervising.',
-    source: 'Sarkar, University of Chicago, “AI Agents and Higher-Order Work”, 2026',
-    color: '#3a86ff',
-  },
-  {
-    id: 'responsibility',
-    title: 'Responsibility',
-    text: 'AI can generate code; you still decide whether it solves the right problem and is safe to ship.',
-    evidence: 'In 806 Cursor projects, early speed gains faded as complexity and quality problems piled up. Checking the result is real work.',
-    source: 'Carnegie Mellon, March 2026',
-    color: '#f4a261',
-  },
-];
 
 /* ───────────── 05 Bob ───────────── */
 
