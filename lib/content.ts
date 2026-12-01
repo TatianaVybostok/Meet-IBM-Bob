@@ -1085,8 +1085,8 @@ export const stackReality = {
       headline: '24 GPUs · 43 kW',
       color: '#ff6b4a',
       items: [
-        { label: 'gaming graphics cards (RTX 5090) for the same AI compute', count: 129 },
-        { label: 'home EV chargers (7 kW)', count: 6 },
+        { label: 'homes’ electricity', count: 107 },
+        { label: 'electric kettles boiling at once (2 kW)', count: 21 },
       ],
     },
     {
@@ -1095,8 +1095,8 @@ export const stackReality = {
       headline: '3,000 GPUs · 5 MW',
       color: '#f4a261',
       items: [
-        { label: 'DGX servers', count: 375 },
         { label: 'homes’ electricity', count: 12500 },
+        { label: 'people living in those homes, a mid-sized town', count: 29000 },
       ],
     },
     {
@@ -1105,8 +1105,8 @@ export const stackReality = {
       headline: '50,000 GPUs · 90 MW',
       color: '#5bc0be',
       items: [
-        { label: 'DGX servers', count: 6250 },
         { label: 'homes’ electricity', count: 225000 },
+        { label: 'people living in those homes, more than all of Bratislava', count: 520000 },
       ],
     },
     {
@@ -1115,16 +1115,16 @@ export const stackReality = {
       headline: '100,000 GPUs · 180 MW',
       color: '#9d4edd',
       items: [
-        { label: 'gaming graphics cards (RTX 5090) for the same AI compute', count: 537000 },
         { label: 'homes’ electricity', count: 450000 },
-        { label: 'DGX servers (18 PB of GPU memory)', count: 12500 },
+        { label: 'people living in those homes, about two Bratislavas', count: 1040000 },
+        { label: 'homes powered for a whole year by one training run (≈ 340 GWh)', count: 97000 },
       ],
     },
   ] as RealityComparison[],
   alsoRequired:
     'Also required: NVLink inside servers, 400 Gb/s-class networking between servers, fast NVMe storage, cooling and a supported inference stack.',
   caveat:
-    'Illustrative and rounded, not the configuration of any named lab. Power and energy are IT only: cooling adds roughly 20% more (about 400 GWh per training run). Homes: about 0.4 kW average per EU household. Graphics card figure compares peak low-precision AI compute only. A million users at once is the heavy case; real traffic is spread out and batched.',
+    'Illustrative and rounded, not the configuration of any named lab. Power and energy are IT only: cooling adds roughly 20% more (about 400 GWh per training run). Homes: about 0.4 kW average per EU household (about 2.3 people), residential use only. A million users at once is the heavy case; real traffic is spread out and batched.',
 };
 
 /* ───────────── 08 Reality + packages ───────────── */
